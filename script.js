@@ -9,12 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Navbar Scroll Effect
     const navbar = document.querySelector('.navbar');
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
 
     // Intersection Observer for Reveal Animations
     const revealElements = document.querySelectorAll('.reveal');
@@ -40,51 +36,85 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.querySelector('.nav-links');
 
+    function setMenu(open) {
+        if (!mobileMenuToggle) return;
+        navLinks.classList.toggle('open', open);
+        mobileMenuToggle.setAttribute('aria-expanded', String(open));
+        mobileMenuToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+
     if (mobileMenuToggle) {
         mobileMenuToggle.addEventListener('click', () => {
-            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-            if (navLinks.style.display === 'flex') {
-                navLinks.style.position = 'fixed';
-                navLinks.style.top = '80px';
-                navLinks.style.left = '0';
-                navLinks.style.right = '0';
-                navLinks.style.background = 'rgba(10, 10, 11, 0.95)';
-                navLinks.style.backdropFilter = 'blur(20px)';
-                navLinks.style.flexDirection = 'column';
-                navLinks.style.padding = '2rem';
-                navLinks.style.height = 'calc(100vh - 80px)';
-                navLinks.style.zIndex = '100';
-            }
+            setMenu(!navLinks.classList.contains('open'));
+        });
+        // Un clic sur un lien ou un bouton du menu le referme
+        navLinks.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) setMenu(false);
         });
     }
 
-    // Modal Logic
+    // Modal Logic (accessible : Échap, focus piégé dans la fenêtre, retour du focus à la fermeture)
     const modal = document.getElementById('contact-modal');
     const openBtns = document.querySelectorAll('.open-modal-btn');
-    const closeBtn = document.querySelector('.close-modal');
+    const closeBtn = modal ? modal.querySelector('.close-modal') : null;
+    let lastFocused = null;
+
+    function focusables() {
+        return [...modal.querySelectorAll('button, input, a[href], [tabindex]:not([tabindex="-1"])')]
+            .filter(el => !el.disabled && el.offsetParent !== null);
+    }
+
+    function openModal(btn) {
+        lastFocused = btn || document.activeElement;
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden'; // prevent scrolling
+        const first = modal.querySelector('input');
+        if (first) setTimeout(() => first.focus(), 50);
+    }
+
+    function closeModal() {
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
 
     if (modal) {
         openBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
-                modal.classList.add('show');
-                document.body.style.overflow = 'hidden'; // prevent scrolling
+                openModal(btn);
                 track('demo_modal_open', { cta: btn.textContent.trim() });
             });
         });
 
-        closeBtn.addEventListener('click', () => {
-            modal.classList.remove('show');
-            document.body.style.overflow = '';
+        closeBtn.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
         });
 
-        window.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('show');
-                document.body.style.overflow = '';
+        document.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('show')) return;
+            if (e.key === 'Escape') { closeModal(); return; }
+            if (e.key === 'Tab') {
+                const els = focusables();
+                if (!els.length) return;
+                const first = els[0], last = els[els.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             }
         });
     }
+
+    // Échap referme aussi le menu mobile
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) {
+            setMenu(false);
+            mobileMenuToggle.focus();
+        }
+    });
 
     // Form Submission Logic
     const leadForm = document.getElementById('lead-form');
@@ -149,33 +179,40 @@ document.addEventListener('DOMContentLoaded', () => {
                 const elementPosition = targetElement.getBoundingClientRect().top;
                 const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
+                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 window.scrollTo({
                     top: offsetPosition,
-                    behavior: 'smooth'
+                    behavior: reduceMotion ? 'auto' : 'smooth'
                 });
 
-                // Close mobile menu if open
-                if (window.innerWidth <= 768 && navLinks.style.display === 'flex') {
-                    navLinks.style.display = 'none';
-                }
+                // Le focus clavier suit la section atteinte
+                if (!targetElement.hasAttribute('tabindex')) targetElement.setAttribute('tabindex', '-1');
+                targetElement.focus({ preventScroll: true });
             }
         });
     });
 
-    // FAQ Accordion Logic
-    const faqQuestions = document.querySelectorAll('.faq-question');
-    faqQuestions.forEach(q => {
-        q.addEventListener('click', () => {
-            const accordion = q.parentElement;
-            const isActive = accordion.classList.contains('active');
-            
-            // Close all others
-            document.querySelectorAll('.faq-accordion').forEach(acc => acc.classList.remove('active'));
-            
-            // Open clicked one if it wasn't active
-            if (!isActive) {
-                accordion.classList.add('active');
-            }
+    // FAQ Accordion Logic (aria-expanded + hauteur réelle de la réponse, sans réponse coupée)
+    const accordions = document.querySelectorAll('.faq-accordion');
+    function setFaq(acc, open) {
+        const btn = acc.querySelector('.faq-question');
+        const answer = acc.querySelector('.faq-answer');
+        acc.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', String(open));
+        answer.style.maxHeight = open ? answer.scrollHeight + 'px' : '0px';
+    }
+    accordions.forEach((acc, i) => {
+        const btn = acc.querySelector('.faq-question');
+        const answer = acc.querySelector('.faq-answer');
+        answer.id = answer.id || `faq-answer-${i + 1}`;
+        btn.setAttribute('aria-controls', answer.id);
+        btn.setAttribute('aria-expanded', 'false');
+        const icon = btn.querySelector('.faq-icon');
+        if (icon) icon.setAttribute('aria-hidden', 'true');
+        btn.addEventListener('click', () => {
+            const isActive = acc.classList.contains('active');
+            accordions.forEach(other => setFaq(other, false));
+            if (!isActive) setFaq(acc, true);
         });
     });
 

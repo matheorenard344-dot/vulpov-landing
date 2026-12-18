@@ -140,4 +140,10 @@ La page est visuellement soignée (dark mode, dégradés violet/rose, mockups pr
 13. Modales accessibles, `--text-muted`, `prefers-reduced-motion`, ARIA.
 14. Nettoyage des styles inline et des scripts Python.
 
+**Statut sprint 3 (18/12/2026, non commité)**
+- [x] 12. Polices Inter et Outfit hébergées sur le site (`fonts/`, 78 Ko, préchargées) : plus aucun appel à Google, sur les deux pages. Favicon ramené à 32 px et apple-touch-icon à 180 px, en vrais PNG (c'étaient des JPEG renommés) : 706 Ko → 36 Ko. Capture du tableau de bord laissée en PNG, faute de convertisseur WebP.
+- [x] 13. Formulaire en `role="dialog"`, croix en vrai bouton, fermeture par Échap, focus piégé dans la fenêtre puis rendu au bouton d'origine. Menu mobile géré par une classe, avec `aria-expanded`, croix animée et fermeture par Échap ou au clic sur un lien. FAQ avec `aria-expanded` et hauteur réelle (plus de réponse coupée). `--text-muted` défini, burger masqué sur desktop, contour visible au clavier, `prefers-reduced-motion`, page visible sans JS, halos figés sur mobile, écouteur de scroll passif.
+- [x] 14. Styles inline des sections déplacés en CSS (61 → 28 ; restent le téléphone et les messages du formulaire). Meta keywords supprimée, balises Twitter en `name`, `lastmod` du sitemap à jour, espace manquant corrigé dans la liste des tarifs.
+- [ ] Scripts Python à la racine : en attente de décision (supprimer, ranger ou garder).
+
 **En parallèle** : validation juridique de l'usage de Spotify.

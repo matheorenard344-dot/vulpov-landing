@@ -1,3 +1,21 @@
+/* Polices hébergées sur le site (Google Fonts, licence SIL OFL) : aucun appel à Google */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 500 800;
+    font-display: swap;
+    src: url('fonts/outfit-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
     --primary: #8B5CF6; /* Violet */
     --secondary: #EC4899; /* Pink */
@@ -8,6 +26,7 @@
     --glass-bg: rgba(25, 25, 35, 0.4);
     --glass-border: rgba(255, 255, 255, 0.08);
     --glass-blur: blur(16px);
+    --text-muted: #8A8A94; /* gris secondaire, contraste suffisant sur fond sombre */
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Inter', sans-serif;
 }
@@ -348,7 +367,7 @@ em { color: var(--text-secondary); font-style: italic; }
 .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
 .faq-answer p { padding: 0 2rem 1.5rem; font-size: 1.05rem; margin: 0; }
 .faq-accordion.active .faq-icon { background: var(--primary); transform: rotate(45deg); color: white; }
-.faq-accordion.active .faq-answer { max-height: 400px; }
+.faq-accordion.active .faq-answer { max-height: 400px; } /* la hauteur réelle est fixée en JS */
 
 /* Footer */
 .footer {
@@ -581,7 +600,7 @@ em { color: var(--text-secondary); font-style: italic; }
 .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0, 0.8); backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.3s; }
 .modal.show { display: flex; align-items: center; justify-content: center; opacity: 1; }
 .modal-content { background: #0A0A0F; border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem 2rem; width: 90%; max-width: 500px; position: relative; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); max-height: 95vh; overflow-y: auto; }
-.close-modal { position: absolute; top: 1rem; right: 1.5rem; font-size: 2rem; color: var(--text-secondary); cursor: pointer; }
+.close-modal { position: absolute; top: 1rem; right: 1.5rem; font-size: 2rem; line-height: 1; color: var(--text-secondary); cursor: pointer; background: transparent; border: none; padding: 0.25rem 0.5rem; border-radius: 8px; }
 .close-modal:hover { color: white; }
 .form-group { margin-bottom: 0.75rem; }
 .form-group label { display: block; margin-bottom: 0.25rem; font-size: 0.8rem; color: var(--text-secondary); font-weight: 500; }
@@ -593,8 +612,9 @@ em { color: var(--text-secondary); font-style: italic; }
 .form-message.error { background: rgba(239, 68, 68, 0.1); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.2); }
 
 /* Utility */
-.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+/* Les éléments ne sont masqués pour l'animation que si le JS tourne : sans JS, tout reste visible */
+.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.js .reveal.visible { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 768px) {
     .hero-product-visuals { 
@@ -632,6 +652,15 @@ em { color: var(--text-secondary); font-style: italic; }
     .mobile-menu-toggle span:first-child { top: 4px; }
     .mobile-menu-toggle span:last-child { bottom: 4px; }
     .nav-links { display: none; }
+    .nav-links.open {
+        display: flex; position: fixed; top: 80px; left: 0; right: 0;
+        height: calc(100vh - 80px); flex-direction: column; justify-content: flex-start;
+        padding: 2rem; gap: 2rem; z-index: 100;
+        background: rgba(5, 5, 10, 0.98); backdrop-filter: blur(20px);
+    }
+    .nav-links.open a:not(.btn) { font-size: 1.2rem; }
+    .mobile-menu-toggle[aria-expanded="true"] span:first-child { top: 9px; transform: rotate(45deg); }
+    .mobile-menu-toggle[aria-expanded="true"] span:last-child { bottom: 9px; transform: rotate(-45deg); }
 }
 
 .roi-card {
@@ -718,3 +747,42 @@ em { color: var(--text-secondary); font-style: italic; }
 @media (max-width: 768px) {
     .how-it-works { padding-top: 4rem; }
 }
+
+/* Burger masqué hors mobile */
+.mobile-menu-toggle { display: none; }
+@media (max-width: 768px) { .mobile-menu-toggle { display: block; } }
+
+/* Contour visible au clavier */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+/* Accessibilité : moins d'animations si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    .js .reveal { opacity: 1; transform: none; }
+}
+
+/* Mobile : halos de fond figés (économie de batterie et de GPU) */
+@media (max-width: 768px) {
+    body::before, body::after { animation: none; }
+}
+
+/* Styles sortis du HTML (rendu identique) */
+.feature-card .icon.icon-num { font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; }
+.badge-soon { font-size: 0.4em; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--text-muted); color: var(--text-muted); padding: 3px 8px; border-radius: 4px; vertical-align: middle; margin-left: 8px; font-weight: 500; }
+.hero-lead { margin-top: 1.25rem; }
+.hero-content .urgency-text { margin-top: 1.5rem; }
+.faq-section .section-header p { margin: 0 auto; max-width: 500px; }
+.roi-banner-section { padding: 4rem 0; }
+.roi-panel { background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.05)); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 4rem 2rem; text-align: center; backdrop-filter: blur(20px); }
+.roi-panel h2 { font-size: 2rem; margin-bottom: 3rem; }
+.roi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+.roi-value { font-size: 3.5rem; font-family: var(--font-heading); font-weight: 800; line-height: 1; }
+.roi-value--primary { color: var(--primary); }
+.roi-value--green { color: #10B981; }
+.roi-value--secondary { color: var(--secondary); }
+.roi-label { font-size: 1.1rem; font-weight: bold; color: white; margin: 0.5rem 0; }
+.roi-desc { font-size: 0.9rem; color: var(--text-secondary); }
