@@ -61,14 +61,50 @@
       },
       "url": "https://www.vulpov.fr/",
       "provider": {
-        "@type": "Organization",
-        "name": "Vulpov",
-        "url": "https://www.vulpov.fr/"
+        "@id": "https://www.vulpov.fr/#organization"
       },
       "audience": {
         "@type": "Audience",
         "audienceType": "Bars, Restaurants, Établissements Horeca"
       }
+    }
+    </script>
+
+    <!-- Schema.org JSON-LD - Organization + WebSite : uniquement des informations vérifiées (ajouter sameAs, adresse, etc. quand ils existent) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.vulpov.fr/#organization",
+          "name": "Vulpov",
+          "url": "https://www.vulpov.fr/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.vulpov.fr/apple-touch-icon.png",
+            "width": 180,
+            "height": 180
+          },
+          "email": "contact@vulpov.fr",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "contact@vulpov.fr",
+            "availableLanguage": "French"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.vulpov.fr/#website",
+          "name": "Vulpov",
+          "url": "https://www.vulpov.fr/",
+          "inLanguage": "fr-FR",
+          "publisher": {
+            "@id": "https://www.vulpov.fr/#organization"
+          }
+        }
+      ]
     }
     </script>
 
