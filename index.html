@@ -14,7 +14,9 @@
     <meta property="og:url" content="https://www.vulpov.fr/">
     <meta property="og:title" content="Vulpov - Jukebox Connecté pour bars (15 jours d'essai gratuit)">
     <meta property="og:description" content="Vos clients pilotent la musique de votre bar via QR code, directement depuis leur smartphone. 15 jours d'essai gratuit sans engagement.">
-    <meta property="og:image" content="https://www.vulpov.fr/logo.png">
+    <meta property="og:image" content="https://www.vulpov.fr/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Vulpov, le jukebox connecté de votre bar : 15 jours d'essai gratuit">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="fr_FR">
@@ -25,7 +27,7 @@
     <meta property="twitter:url" content="https://www.vulpov.fr/">
     <meta property="twitter:title" content="Vulpov - Jukebox Connecté pour bars (15 jours d'essai gratuit)">
     <meta property="twitter:description" content="Vos clients pilotent la musique de votre bar via QR code, directement depuis leur smartphone. 15 jours d'essai gratuit sans engagement.">
-    <meta property="twitter:image" content="https://www.vulpov.fr/logo.png">
+    <meta property="twitter:image" content="https://www.vulpov.fr/og-image.jpg">
 
     <!-- Schema.org JSON-LD - SoftwareApplication (enrichi pour GEO) -->
     <script type="application/ld+json">
@@ -150,7 +152,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-    <link rel="stylesheet" href="style.css?v=21">
+    <link rel="stylesheet" href="style.css?v=22">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -164,10 +166,11 @@
                 </div>
             </a>
             <nav class="nav-links">
+                <a href="#how-it-works">Comment ça marche</a>
                 <a href="#features">Fonctionnalités</a>
                 <a href="#pricing">Tarifs</a>
                 <a href="#faq">FAQ</a>
-                <button class="btn btn-primary open-modal-btn">Réserver une démo</button>
+                <button class="btn btn-primary open-modal-btn">Essayer 15 jours gratuitement</button>
             </nav>
             <button class="mobile-menu-toggle" aria-label="Menu">
                 <span></span>
@@ -181,15 +184,11 @@
             <div class="container">
                 <div class="hero-content">
                     <h1 class="reveal">Menu digital, Jukebox & Jeux pour bars.<br>L'ambiance qui rapporte.</h1>
-                    <!-- GEO: définition factuelle extractible par les IA (ChatGPT, Perplexity, Google Overviews) -->
-                    <p class="reveal" style="font-size:0.9rem; color: rgba(161,161,170,0.7); max-width: 680px; margin: 0 auto 0.5rem; line-height: 1.5;" aria-label="Définition produit">
-                        <em>Vulpov est un logiciel en ligne sans matériel (système digital) qui connecte le <strong>compte de streaming musical</strong> d'un bar à des <strong>QR codes en salle</strong>. Les clients proposent et votent pour des titres depuis leur smartphone. Un <strong>système anti-spam automatisé</strong> empêche la répétition abusive. Inclut menu digital, chat inter-tables et jeux multijoueurs.</em>
-                    </p>
-                    <p class="reveal" style="margin-top: 1.25rem;">Le logiciel d'automatisation qui réinvente l'expérience client. Éblouissez vos clients avec un Menu QR élégant, un Jukebox connecté et des jeux sur smartphone. <strong>15 jours d'essai gratuit</strong>, puis dès 49€ HT/mois sans engagement.</p>
+                    <p class="reveal" style="margin-top: 1.25rem;">Vos clients choisissent la musique, consultent la carte et jouent entre tables depuis leur smartphone. Vous gardez le contrôle. <strong>15 jours d'essai gratuit</strong>, puis 49€ HT/mois sans engagement.</p>
                     <div class="hero-actions reveal">
-                        <button class="btn btn-lg btn-primary open-modal-btn">Demander ma démo gratuite (15 min)</button>
+                        <button class="btn btn-lg btn-primary open-modal-btn">Essayer 15 jours gratuitement</button>
                     </div>
-                    <p class="urgency-text reveal" style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-secondary);">15 jours d'essai gratuit sans engagement - Installation express en 2h ouvrées</p>
+                    <p class="urgency-text reveal" style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-secondary);">Sans engagement · Aucun matériel · Opérationnel en 2h</p>
                 </div>
                 
                 <!-- Bande de réassurance -->
@@ -206,7 +205,7 @@
                         <!-- Dashboard Barman (Tablet/Desktop) - Image -->
                         <div class="device-mockup tablet">
                             <div class="device-screen">
-                                <img src="mockup-dashboard.png" alt="Dashboard Vulpov" style="width: 100%; height: 100%; object-fit: contain; background: #09090c;">
+                                <img src="mockup-dashboard.png" alt="Tableau de bord Vulpov : jukebox et file d'attente" width="1024" height="596" style="width: 100%; height: 100%; object-fit: contain; background: #09090c;">
                             </div>
                         </div>
                         
@@ -260,6 +259,33 @@
         </section>
 
 
+
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Comment ça marche ?</h2>
+                    <!-- GEO : définition factuelle extractible par les IA -->
+                    <p>Vulpov est un logiciel en ligne, sans matériel, qui relie le compte de streaming musical de votre bar à des QR codes posés sur vos tables. Vos clients proposent et votent pour les titres depuis leur smartphone, un système anti-spam évite les abus, et vous gardez la main sur la lecture.</p>
+                </div>
+                <ol class="steps-grid">
+                    <li class="step-card reveal">
+                        <div class="step-number">1</div>
+                        <h3>Connectez votre bar</h3>
+                        <p>Reliez votre compte musical et importez votre carte. Nous vous accompagnons : tout est configuré en moins de 2h ouvrées.</p>
+                    </li>
+                    <li class="step-card reveal">
+                        <div class="step-number">2</div>
+                        <h3>Posez les QR codes</h3>
+                        <p>Imprimez les QR codes générés pour chaque table et placez-les en salle. Aucune borne, aucun boîtier à installer.</p>
+                    </li>
+                    <li class="step-card reveal">
+                        <div class="step-number">3</div>
+                        <h3>Vos clients prennent le relais</h3>
+                        <p>Ils scannent, proposent leurs titres, consultent la carte et jouent entre tables. Vous gardez le contrôle depuis votre tableau de bord.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
 
         <section id="features" class="features">
             <div class="container">
@@ -361,7 +387,7 @@
                             <li>Chat inter-tables et Jeux</li>
                             <li>Support expert Horeca 7j/7</li>
                         </ul>
-                        <button class="btn btn-xl btn-primary open-modal-btn">Démarrer mes 15 jours d'essai gratuit</button>
+                        <button class="btn btn-xl btn-primary open-modal-btn">Essayer 15 jours gratuitement</button>
                     </div>
                 </div>
             </div>
@@ -449,10 +475,11 @@
                 <div class="footer-col">
                     <h4 class="footer-title">Navigation</h4>
                     <ul class="footer-nav">
+                        <li><a href="#how-it-works">Comment ça marche</a></li>
                         <li><a href="#features">Fonctionnalités</a></li>
                         <li><a href="#pricing">Tarifs (49€ HT/mois)</a></li>
                         <li><a href="#faq">Questions fréquentes</a></li>
-                        <li><button class="footer-link-btn open-modal-btn">Demander une démo (15 min)</button></li>
+                        <li><button class="footer-link-btn open-modal-btn">Essayer 15 jours gratuitement</button></li>
                     </ul>
                 </div>
 
@@ -472,7 +499,6 @@
                         <li><a href="mailto:contact@vulpov.fr">contact@vulpov.fr</a></li>
                         <li><span class="footer-text">Support Horeca 7j/7</span></li>
                         <li><span class="footer-text">Mise en place en moins de 2h</span></li>
-                        <li><button class="footer-link-btn open-modal-btn">Démarrer mes 15 jours offerts</button></li>
                     </ul>
                 </div>
             </div>

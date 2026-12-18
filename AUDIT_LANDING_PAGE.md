@@ -129,6 +129,12 @@ La page est visuellement soignée (dark mode, dégradés violet/rose, mockups pr
 10. Hero allégé, CTA unique, mockup jukebox.
 11. Image Open Graph dédiée.
 
+**Statut sprint 2 (18/12/2026, non commité)**
+- [ ] 8. Témoignages : **reporté**, pas encore de retours clients réels. Ne jamais publier d'avis inventés.
+- [x] 9. Section « Comment ça marche » en 3 étapes après le hero, avec liens dans le menu et le footer. Elle reprend aussi la définition « GEO » du produit.
+- [x] 10. Hero allégé : un seul paragraphe et une ligne de réassurance. Bouton unique « Essayer 15 jours gratuitement » partout, doublon du footer retiré. Mockup téléphone : **inchangé** (reproduction de l'écran Carte réel). Un écran jukebox inventé a été essayé puis retiré : les visuels doivent venir de app.vulpov.fr. *Reste à faire : fournir une vraie capture de l'écran Jukebox au format téléphone, pour remplacer l'écran Carte.*
+- [x] 11. Image de partage `og-image.jpg` (1200×630, 97 Ko) branchée dans Open Graph et Twitter.
+
 **Sprint 3 - Qualité (1 jour)**
 12. Optimisation des images et favicons, polices auto-hébergées.
 13. Modales accessibles, `--text-muted`, `prefers-reduced-motion`, ARIA.
