@@ -1,0 +1,4 @@
+# Fichiers internes : jamais publiés sur le site
+*.md
+*.py
+.DS_Store
