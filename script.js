@@ -1,3 +1,10 @@
+// Mesure d'audience : envoie un événement à Vercel Web Analytics s'il est chargé, sinon ne fait rien.
+function track(name, props) {
+    try {
+        if (typeof window.va === 'function') window.va('event', { name, data: props });
+    } catch (e) { /* la mesure ne doit jamais casser la page */ }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // Navbar Scroll Effect
     const navbar = document.querySelector('.navbar');
@@ -62,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 e.preventDefault();
                 modal.classList.add('show');
                 document.body.style.overflow = 'hidden'; // prevent scrolling
+                track('demo_modal_open', { cta: btn.textContent.trim() });
             });
         });
 
@@ -73,63 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('click', (e) => {
             if (e.target === modal) {
                 modal.classList.remove('show');
-                document.body.style.overflow = '';
-            }
-        });
-    }
-
-    // Legal Modal Logic
-    const legalModal = document.getElementById('legal-modal');
-    const legalOpenBtns = document.querySelectorAll('.open-legal-btn');
-    const legalCloseBtn = document.querySelector('.close-legal-modal');
-    const legalTabBtns = document.querySelectorAll('.legal-tab-btn');
-    const legalTabContents = document.querySelectorAll('.legal-tab-content');
-
-    function switchLegalTab(tabId) {
-        legalTabBtns.forEach(btn => {
-            if (btn.getAttribute('data-tab') === tabId) {
-                btn.classList.add('active');
-            } else {
-                btn.classList.remove('active');
-            }
-        });
-        legalTabContents.forEach(content => {
-            if (content.id === `legal-tab-${tabId}`) {
-                content.classList.add('active');
-            } else {
-                content.classList.remove('active');
-            }
-        });
-    }
-
-    if (legalModal) {
-        legalOpenBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const tab = btn.getAttribute('data-legal') || 'mentions';
-                switchLegalTab(tab);
-                legalModal.classList.add('show');
-                document.body.style.overflow = 'hidden';
-            });
-        });
-
-        if (legalCloseBtn) {
-            legalCloseBtn.addEventListener('click', () => {
-                legalModal.classList.remove('show');
-                document.body.style.overflow = '';
-            });
-        }
-
-        legalTabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tab = btn.getAttribute('data-tab');
-                switchLegalTab(tab);
-            });
-        });
-
-        window.addEventListener('click', (e) => {
-            if (e.target === legalModal) {
-                legalModal.classList.remove('show');
                 document.body.style.overflow = '';
             }
         });
@@ -160,19 +111,25 @@ document.addEventListener('DOMContentLoaded', () => {
                     'Accept': 'application/json'
                 }
             })
-            .then(response => response.json())
-            .then(data => {
+            .then(response => response.json().catch(() => ({})).then(data => {
+                // FormSubmit renvoie { success: "true" } quand l'envoi a vraiment fonctionné
+                const ok = response.ok && String(data.success) === 'true';
+                if (!ok) throw new Error(data.message || `HTTP ${response.status}`);
+            }))
+            .then(() => {
                 successMsg.style.display = 'block';
                 errorMsg.style.display = 'none';
                 leadForm.reset();
-                submitBtn.textContent = 'Envoyer la demande';
-                submitBtn.disabled = false;
+                track('lead_submitted');
             })
             .catch(error => {
-                // Fallback (on affiche le succès quand même pour l'expérience front-end si l'API bloque)
-                successMsg.style.display = 'block';
-                errorMsg.style.display = 'none';
-                leadForm.reset();
+                // Échec réel : on ne prétend pas que la demande est partie
+                console.error('Envoi du formulaire impossible :', error);
+                successMsg.style.display = 'none';
+                errorMsg.style.display = 'block';
+                track('lead_error');
+            })
+            .finally(() => {
                 submitBtn.textContent = 'Envoyer la demande';
                 submitBtn.disabled = false;
             });

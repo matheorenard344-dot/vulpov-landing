@@ -7,6 +7,5 @@ Disallow: /dashboard
 Disallow: /admin
 Disallow: /settings
 Disallow: /*?bar=*
-Disallow: /*?*
 
 Sitemap: https://www.vulpov.fr/sitemap.xml
