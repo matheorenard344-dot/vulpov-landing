@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <title>Page introuvable - Vulpov</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="/style.css?v=25">
+    <style>
+        .notfound {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+        }
+        .notfound h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            margin-bottom: 1rem;
+        }
+        .notfound p {
+            max-width: 520px;
+            margin: 0 auto 2rem;
+        }
+        .notfound-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem 1.5rem;
+            margin: 2rem 0 0;
+            padding: 0;
+        }
+        .notfound-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        .notfound-links a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar scrolled">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-image circular">
+                    <img src="/logo.svg" alt="Vulpov - Retour à l'accueil">
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <main class="notfound">
+        <h1>Cette page n'existe pas</h1>
+        <p>L'adresse a peut-être changé ou contient une faute de frappe. Voici où retrouver l'essentiel de Vulpov.</p>
+        <a href="/" class="btn btn-primary btn-lg">Retour à l'accueil</a>
+        <ul class="notfound-links">
+            <li><a href="/#how-it-works">Comment ça marche</a></li>
+            <li><a href="/#features">Fonctionnalités</a></li>
+            <li><a href="/#pricing">Tarifs</a></li>
+            <li><a href="/#faq">Questions fréquentes</a></li>
+            <li><a href="/mentions-legales">Mentions légales</a></li>
+        </ul>
+    </main>
+</body>
+</html>
