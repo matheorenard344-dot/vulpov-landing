@@ -457,6 +457,8 @@ em { color: var(--text-secondary); font-style: italic; }
 .footer-title {
     font-size: 0.95rem;
     font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.1;
     color: white;
     margin-bottom: 1.25rem;
     letter-spacing: 0.03em;
