@@ -146,4 +146,9 @@ La page est visuellement soignée (dark mode, dégradés violet/rose, mockups pr
 - [x] 14. Styles inline des sections déplacés en CSS (61 → 28 ; restent le téléphone et les messages du formulaire). Meta keywords supprimée, balises Twitter en `name`, `lastmod` du sitemap à jour, espace manquant corrigé dans la liste des tarifs.
 - [ ] Scripts Python à la racine : en attente de décision (supprimer, ranger ou garder).
 
+**Phase 4 - en cours (18/12/2026, non commité)**
+- [x] RGPD (`mentions-legales.html#rgpd`) : base légale, prestataires destinataires (Vercel pour l'hébergement et l'audience, FormSubmit pour le formulaire), encadrement des transferts hors UE, mesure d'audience sans cookie, polices hébergées en local, droit de réclamation auprès de la CNIL. *À faire valider : le mécanisme de transfert réellement utilisé par chaque prestataire (DPF ou clauses types).*
+- [x] FAQ lue par Google : les 8 questions et réponses du schema différaient toutes du texte visible. Le JSON-LD est maintenant régénéré mot pour mot à partir de la FAQ visible.
+- [x] Mesure de performance du site en ligne (mobile 375 px, navigateur intégré, sans bridage réseau) : 9 requêtes, 238 Ko au total, **aucun service tiers** (hors Vercel), réponse serveur en 130 ms, page chargée en 310 ms, **décalage de mise en page (CLS) = 0**. Le plus lourd est `mockup-dashboard.png` (135 Ko, soit 57 % du poids). PageSpeed Insights était indisponible (quota du jour atteint) : scores Lighthouse à relancer.
+
 **En parallèle** : validation juridique de l'usage de Spotify.
