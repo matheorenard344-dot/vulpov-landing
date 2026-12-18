@@ -205,14 +205,50 @@ em { color: var(--text-secondary); font-style: italic; }
 .phone {
     width: 270px; height: 560px; z-index: 3; right: 0; top: 0;
     border-radius: 36px; padding: 10px;
-    transform: rotateY(-15deg) rotateX(5deg) translateY(20px);
-    transition: transform 0.5s ease;
+    --base-ry: -15deg; --base-rx: 5deg; --float-y: 20px;
+    animation: device-float 6s ease-in-out infinite;
 }
-.phone:hover { transform: rotateY(0deg) rotateX(0deg) translateY(0px) scale(1.05); }
 .tablet {
     width: 500px; height: 340px; z-index: 1; left: -20px; top: 60px;
     border-radius: 20px; padding: 12px;
-    transform: rotateY(15deg) rotateX(5deg);
+    --base-ry: 15deg; --base-rx: 5deg; --float-y: 0px;
+    animation: device-float 7.5s ease-in-out infinite;
+    animation-delay: -3s;
+}
+
+/* Animation des appareils : flottement continu (propriété translate)
+   + inclinaison 3D qui suit la souris (propriété transform, variables --rx/--ry fixées en JS) */
+.device-mockup {
+    --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%;
+    transform: rotateY(calc(var(--base-ry, 0deg) + var(--ry))) rotateX(calc(var(--base-rx, 0deg) + var(--rx)));
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), scale 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+    will-change: transform, translate;
+}
+@keyframes device-float {
+    0%, 100% { translate: 0 var(--float-y, 0px); }
+    50% { translate: 0 calc(var(--float-y, 0px) - 14px); }
+}
+/* Reflet lumineux qui suit la souris */
+.device-mockup::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.16), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 2;
+}
+@media (hover: hover) and (pointer: fine) {
+    .device-mockup:hover {
+        --base-ry: 0deg; --base-rx: 0deg;
+        scale: 1.04;
+        z-index: 4;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .device-mockup:hover::after { opacity: 1; }
+    /* Pendant que la souris bouge, l'inclinaison suit plus vite */
+    .device-mockup.is-tilting { transition: transform 0.18s ease-out, scale 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease; }
 }
 .device-screen {
     width: 100%; height: 100%;
@@ -786,3 +822,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .roi-value--secondary { color: var(--secondary); }
 .roi-label { font-size: 1.1rem; font-weight: bold; color: white; margin: 0.5rem 0; }
 .roi-desc { font-size: 0.9rem; color: var(--text-secondary); }
+
+/* Mobile : appareils empilés, flottement léger sans décalage de départ */
+@media (max-width: 768px) {
+    .phone, .tablet { --float-y: 0px; }
+}

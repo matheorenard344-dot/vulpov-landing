@@ -216,6 +216,35 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Inclinaison 3D des appareils (téléphone et tablette) qui suit la souris, avec reflet lumineux.
+    // Uniquement sur ordinateur (souris) et si l'utilisateur n'a pas demandé à réduire les animations.
+    const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (canTilt) {
+        document.querySelectorAll('.device-mockup').forEach(device => {
+            let frame = null;
+            device.addEventListener('mousemove', e => {
+                const rect = device.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;  // -0.5 à 0.5
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                if (frame) cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(() => {
+                    device.classList.add('is-tilting');
+                    device.style.setProperty('--ry', `${(x * 16).toFixed(2)}deg`);
+                    device.style.setProperty('--rx', `${(-y * 12).toFixed(2)}deg`);
+                    device.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
+                    device.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
+                });
+            });
+            device.addEventListener('mouseleave', () => {
+                if (frame) cancelAnimationFrame(frame);
+                device.classList.remove('is-tilting');
+                device.style.setProperty('--ry', '0deg');
+                device.style.setProperty('--rx', '0deg');
+            });
+        });
+    }
+
     // Mouse tracking glow effect
     document.querySelectorAll('.feature-card, .pricing-card, .roi-card').forEach(card => {
         card.classList.add('glow-card');
