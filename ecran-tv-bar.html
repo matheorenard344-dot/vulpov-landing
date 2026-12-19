@@ -129,7 +129,7 @@
 
     <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=28">
+    <link rel="stylesheet" href="/style.css?v=30">
 </head>
 <body>
     <header class="navbar">
@@ -180,6 +180,13 @@
                     <h2>Ce qui s'affiche en continu</h2>
                     <p>Deux mises en page au choix, « Photos + infos » ou « Photos plein écran », avec des blocs que vous activez un par un.</p>
                 </div>
+                <div class="shots shots-wide">
+                    <figure class="shot shot-wide reveal">
+                        <video class="loop-video" src="/captures/ecran-tv-general.mp4" poster="/captures/ecran-tv-general-1280.webp" width="1280" height="720" muted loop playsinline controls preload="none" disablepictureinpicture aria-label="Écran TV Vulpov en fonctionnement : photos des clients qui défilent, musique en cours et à suivre, bandeau d'informations"></video>
+                        <figcaption>L'écran général tourne en boucle : photos des clients, musique en cours et à suivre, bandeau d'infos</figcaption>
+                    </figure>
+                </div>
+                <p class="shots-note reveal">Enregistrement de l'application Vulpov, avec un établissement et des données de démonstration.</p>
                 <div class="content-grid">
                     <div class="content-card reveal">
                         <h3>La vie de la salle</h3>
@@ -471,6 +478,6 @@
     <!-- Vercel Web Analytics (sans cookie) : à activer dans le tableau de bord Vercel > Analytics -->
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
 </body>
 </html>

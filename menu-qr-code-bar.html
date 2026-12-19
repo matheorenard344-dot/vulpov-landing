@@ -121,7 +121,7 @@
 
     <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=28">
+    <link rel="stylesheet" href="/style.css?v=30">
 </head>
 <body>
     <header class="navbar">
@@ -189,6 +189,12 @@
                         <p>Vous relisez et corrigez avant d'enregistrer : rien n'est publié sans votre contrôle.</p>
                     </li>
                 </ol>
+                <div class="shots shots-single">
+                    <figure class="shot shot-wide reveal">
+                        <img src="/captures/import-carte-photo-pdf-1280.webp" srcset="/captures/import-carte-photo-pdf-640.webp 640w, /captures/import-carte-photo-pdf-1280.webp 1280w" sizes="(min-width: 920px) 860px, calc(100vw - 48px)" width="1280" height="626" loading="lazy" decoding="async" alt="Fenêtre d'import de carte dans l'espace gérant Vulpov : dépôt d'un PDF ou d'une photo">
+                        <figcaption>Import de la carte, depuis l'espace gérant</figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -197,7 +203,13 @@
                 <div class="section-header reveal">
                     <h2>Une carte à l'image de votre établissement</h2>
                 </div>
-                <!-- Emplacement capture réelle C12 (carte digitale dans un des 5 styles, import IA) : à intégrer quand elle sera fournie -->
+                <div class="shots shots-phones">
+                    <figure class="shot shot-phone reveal">
+                        <img src="/captures/carte-digitale-bar-smartphone-780.webp" srcset="/captures/carte-digitale-bar-smartphone-390.webp 390w, /captures/carte-digitale-bar-smartphone-780.webp 780w" sizes="(min-width: 576px) 260px, 70vw" width="780" height="1688" loading="lazy" decoding="async" alt="Carte digitale d'un bar sur smartphone, style Signature : photos, descriptions et prix des boissons sans alcool">
+                        <figcaption>Carte digitale, style Signature</figcaption>
+                    </figure>
+                </div>
+                <p class="shots-note reveal">Captures de l'application Vulpov, avec un établissement et des données de démonstration.</p>
                 <div class="content-grid">
                     <div class="content-card reveal">
                         <h3>5 styles au choix</h3>
@@ -435,6 +447,6 @@
     <!-- Vercel Web Analytics (sans cookie) : à activer dans le tableau de bord Vercel > Analytics -->
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
 </body>
 </html>

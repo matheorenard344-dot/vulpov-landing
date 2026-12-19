@@ -923,3 +923,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     .nav-links a:not(.btn) { font-size: 0.85rem; white-space: nowrap; }
     .nav-links .btn { padding: 0.65rem 1rem; font-size: 0.85rem; white-space: nowrap; }
 }
+
+/* ===== Captures de l'application ===== */
+.shots { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 1rem; }
+.shots-single, .shots-wide { max-width: 860px; margin-left: auto; margin-right: auto; }
+.shots-wide { max-width: 1000px; }
+.shots-phones { grid-template-columns: repeat(auto-fit, minmax(220px, 260px)); justify-content: center; gap: 2rem; }
+.steps-grid + .shots, .content-grid + .shots { margin-top: 2.5rem; }
+.shot { margin: 0; }
+.shot img, .shot video { display: block; width: 100%; height: auto; border: 1px solid var(--glass-border); border-radius: 16px; background: #09090c; }
+.shot-phone img { border-radius: 28px; }
+.shot figcaption { margin-top: 0.75rem; font-size: 0.95rem; text-align: center; color: var(--text-secondary); }
+.shots-note { margin: 0 auto 2.5rem; font-size: 0.85rem; text-align: center; color: var(--text-muted); }
