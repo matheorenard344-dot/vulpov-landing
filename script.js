@@ -245,6 +245,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Vidéos en boucle : lecture seulement à l'écran, jamais si l'utilisateur a mis en pause ou réduit les animations
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.loop-video').forEach(video => {
+            let visible = false, stopped = false;
+            video.addEventListener('pause', () => { if (visible && !document.hidden) stopped = true; });
+            video.addEventListener('play', () => { stopped = false; });
+            new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                if (!visible) video.pause();
+                else if (!stopped) video.play().catch(() => {});
+            }, { threshold: 0.35 }).observe(video);
+        });
+    }
+
     // Mouse tracking glow effect
     document.querySelectorAll('.feature-card, .pricing-card, .roi-card').forEach(card => {
         card.classList.add('glow-card');
