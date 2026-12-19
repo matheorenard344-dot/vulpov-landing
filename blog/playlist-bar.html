@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <script>document.documentElement.classList.add('js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>Playlist de bar : quelle musique à quelle heure ? - Vulpov</title>
+    <meta name="description" content="Construire une playlist de bar selon l'heure : registre, énergie, volume, nombre de titres et gestion des demandes. Avec un tableau prêt à adapter.">
+    <link rel="canonical" href="https://www.vulpov.fr/blog/playlist-bar">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.vulpov.fr/blog/playlist-bar">
+    <meta property="og:title" content="Playlist de bar : quelle musique passer, et à quelle heure ?">
+    <meta property="og:description" content="Construire une playlist de bar selon l'heure : registre, énergie, volume, nombre de titres et gestion des demandes. Avec un tableau prêt à adapter.">
+    <meta property="og:image" content="https://www.vulpov.fr/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Vulpov">
+    <meta property="article:published_time" content="2026-12-19">
+    <meta property="article:modified_time" content="2026-12-19">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Playlist de bar : quelle musique passer, et à quelle heure ?">
+    <meta name="twitter:description" content="Construire une playlist de bar selon l'heure : registre, énergie, volume, nombre de titres et gestion des demandes. Avec un tableau prêt à adapter.">
+    <meta name="twitter:image" content="https://www.vulpov.fr/og-image.jpg">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.vulpov.fr/blog/playlist-bar#article",
+      "headline": "Playlist de bar : quelle musique passer, et à quelle heure ?",
+      "description": "Construire une playlist de bar selon l'heure : registre, énergie, volume, nombre de titres et gestion des demandes. Avec un tableau prêt à adapter.",
+      "image": "https://www.vulpov.fr/og-image.jpg",
+      "datePublished": "2026-12-19T09:00:00+01:00",
+      "dateModified": "2026-12-19T09:00:00+01:00",
+      "inLanguage": "fr-FR",
+      "articleSection": "Musique & ambiance",
+      "wordCount": 1172,
+      "mainEntityOfPage": "https://www.vulpov.fr/blog/playlist-bar",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://www.vulpov.fr/#organization",
+        "name": "Vulpov",
+        "url": "https://www.vulpov.fr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.vulpov.fr/#organization",
+        "name": "Vulpov",
+        "url": "https://www.vulpov.fr/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.vulpov.fr/apple-touch-icon.png",
+          "width": 180,
+          "height": 180
+        }
+      },
+      "isPartOf": {
+        "@id": "https://www.vulpov.fr/blog#blog"
+      },
+      "citation": [
+        "https://entreprendre.service-public.gouv.fr/vosdroits/F3094",
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F22387",
+        "https://support.spotify.com/fr/article/spotify-public-commercial-use/",
+        "https://doi.org/10.1002/mar.10043",
+        "https://doi.org/10.1177/0013916503254749"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.vulpov.fr/blog/playlist-bar#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://www.vulpov.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Conseils & Ressources",
+          "item": "https://www.vulpov.fr/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Musique & ambiance",
+          "item": "https://www.vulpov.fr/blog/musique-ambiance"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Playlist de bar : quelle musique à quelle heure ?",
+          "item": "https://www.vulpov.fr/blog/playlist-bar"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=28">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-image circular">
+                    <img src="/logo.svg" alt="Vulpov - Retour à l'accueil">
+                </div>
+            </a>
+            <nav class="nav-links" id="main-nav" aria-label="Navigation principale">
+                <a href="/jukebox-connecte-bar">Jukebox</a>
+                <a href="/ecran-tv-bar">Écran TV</a>
+                <a href="/jeux-bar">Jeux</a>
+                <a href="/tarifs">Tarifs</a>
+                <a href="/blog">Conseils</a>
+                <button class="btn btn-primary open-modal-btn">Essayer 15 jours gratuitement</button>
+            </nav>
+            <button class="mobile-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                        <ol>
+                            <li><a href="/">Accueil</a></li>
+                            <li><a href="/blog">Conseils &amp; Ressources</a></li>
+                            <li><a href="/blog/musique-ambiance">Musique &amp; ambiance</a></li>
+                            <li aria-current="page">Playlist de bar : quelle musique à quelle heure ?</li>
+                        </ol>
+                    </nav>
+                    <h1>Playlist de bar : quelle musique passer, et à quelle heure ?</h1>
+                    <p class="hero-lead page-lead">Une bonne playlist de bar <strong>suit le service</strong> : posée à l'ouverture, plus rythmée en fin de journée, plus intense au pic de la soirée, puis calme avant la fermeture. Plutôt qu'une longue liste unique, préparez <strong>quatre playlists courtes</strong>, une par moment.</p>
+                    <p class="blog-meta">Par l'équipe Vulpov · Publié le <time datetime="2026-12-19">19 décembre 2026</time> · 5 min de lecture</p>
+                </div>
+            </div>
+        </section>
+
+        <article class="blog-article">
+            <div class="container">
+                <div class="prose">
+                    <div class="content-card key-points">
+                        <h2>L'essentiel</h2>
+                        <ul class="check-list">
+                            <li>Préparez une playlist par moment du service, pas une liste unique.</li>
+                            <li>Comptez environ 17 titres par heure de diffusion.</li>
+                            <li>Choisissez d'abord selon les goûts de vos clients, ensuite selon le tempo.</li>
+                            <li>Réglez le volume pour qu'une table puisse parler sans élever la voix.</li>
+                            <li>Payer la SACEM ne dispense pas de vérifier les conditions de votre service de musique.</li>
+                        </ul>
+                    </div>
+                    <nav class="toc" aria-label="Sommaire">
+                        <p class="toc-title">Sommaire</p>
+                        <ol>
+                            <li><a href="#moments">Une playlist par moment</a></li>
+                            <li><a href="#gouts">Ce que dit la recherche</a></li>
+                            <li><a href="#construire">Construire ses playlists</a></li>
+                            <li><a href="#volume">Régler le volume</a></li>
+                            <li><a href="#demandes">Gérer les demandes</a></li>
+                            <li><a href="#droits">Droits et conditions</a></li>
+                            <li><a href="#faq">Questions fréquentes</a></li>
+                        </ol>
+                    </nav>
+<h2 id="moments">Une playlist par moment du service</h2>
+<p>À 17 h, vos clients discutent ou travaillent encore. À 22 h, ils parlent fort et se lèvent. La même musique ne peut pas convenir aux deux. Découpez votre ouverture en moments et donnez un objectif à chacun.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Musique selon le moment du service"><table>
+<caption>Repères à adapter à vos horaires et à votre clientèle</caption>
+<thead><tr><th scope="col">Moment</th><th scope="col">Objectif</th><th scope="col">Énergie</th><th scope="col">Pistes de registre</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ouverture, après-midi</th><td>Rendre la salle accueillante même à moitié vide</td><td>Basse</td><td>Soul douce, folk, jazz vocal, bossa nova</td></tr>
+<tr><th scope="row">Fin de journée</th><td>Marquer la coupure avec le travail</td><td>Moyenne</td><td>Funk, pop indé, disco léger, chanson</td></tr>
+<tr><th scope="row">Pic de la soirée</th><td>Porter une salle pleine</td><td>Haute</td><td>Classiques connus, rock, hip-hop, électro accessible</td></tr>
+<tr><th scope="row">Dernière heure</th><td>Faire redescendre la salle en douceur</td><td>Décroissante</td><td>Titres lents et familiers, sans rupture brutale</td></tr>
+</tbody></table></div>
+<p>Ces registres sont des points de départ, pas des règles. Un bar de quartier, un bar à cocktails et un pub n'auront pas la même colonne de droite. Ce qui compte est la progression d'une ligne à l'autre.</p>
+
+<h2 id="gouts">Goûts des clients ou tempo : que dit la recherche ?</h2>
+<p>On lit souvent qu'une musique rapide fait partir les clients plus vite et qu'une musique lente les retient. Les études disponibles sont plus nuancées :</p>
+<ul>
+<li>Une <a href="https://doi.org/10.1002/mar.10043" target="_blank" rel="noopener">étude publiée en 2002 dans <em>Psychology &amp; Marketing</em></a> a comparé tempo et goût musical dans un restaurant. L'appréciation de la musique expliquait mieux le temps réellement passé à table que le tempo.</li>
+<li>Une <a href="https://doi.org/10.1177/0013916503254749" target="_blank" rel="noopener">étude publiée en 2003 dans <em>Environment and Behavior</em></a>, menée sur 18 soirées dans un restaurant britannique, a observé des dépenses plus élevées avec de la musique classique qu'avec de la pop ou sans musique.</li>
+</ul>
+<p>Ces travaux sont anciens et portent chacun sur un restaurant, pas sur un bar. Ils ne prouvent pas qu'un style fera progresser votre chiffre d'affaires. Ils suggèrent plutôt une méthode : <strong>partir de ce que vos clients aiment</strong>, vérifier que le style colle au lieu, et seulement ensuite ajuster le tempo.</p>
+
+<h2 id="construire">Construire ses playlists en cinq étapes</h2>
+<ol>
+<li><strong>Décrivez votre bar en trois mots.</strong> « Convivial, rock, sans prétention » élimine déjà beaucoup de titres.</li>
+<li><strong>Calculez la durée.</strong> Avec des morceaux de 3 min 30, une heure demande environ 17 titres. Pour une soirée de 5 heures, il en faut 85, et environ 250 si vous voulez trois soirées sans répétition.</li>
+<li><strong>Partez de titres sûrs.</strong> Choisissez une dizaine de morceaux qui fonctionnent à chaque fois, puis complétez autour avec des artistes proches.</li>
+<li><strong>Écoutez les enchaînements en salle.</strong> Un morceau parfait au casque peut disparaître sous le bruit ou devenir agressif dans les enceintes.</li>
+<li><strong>Renouvelez un peu chaque mois.</strong> Remplacez une quinzaine de titres plutôt que tout changer. L'équipe, qui entend la playlist tous les jours, saura dire lesquels.</li>
+</ol>
+<h3>Ce qu'il vaut mieux écarter</h3>
+<ul>
+<li>Les morceaux aux longues introductions silencieuses, qui donnent l'impression d'une panne.</li>
+<li>Les paroles explicites aux heures où des familles sont présentes.</li>
+<li>Les versions live avec applaudissements, qui coupent l'ambiance.</li>
+<li>Les titres de saison hors saison.</li>
+</ul>
+
+<h2 id="volume">Le volume compte autant que le choix</h2>
+<p>Faites le test depuis la table la plus proche d'une enceinte : deux personnes doivent pouvoir se parler sans hausser la voix. Refaites-le quand la salle est pleine, car le bruit des conversations monte et pousse à augmenter le son, ce qui fait parler encore plus fort.</p>
+<p>Le volume a aussi une limite réglementaire. Service Public rappelle qu'un bar doit <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F22387" target="_blank" rel="noopener">respecter un niveau sonore maximal pour ne pas gêner le voisinage</a> et qu'au-delà de certains seuils, une étude d'impact sonore devient nécessaire. Votre agence régionale de santé publie ces seuils.</p>
+
+<h2 id="demandes">Gérer les demandes des clients</h2>
+<p>« Vous pouvez mettre ma chanson ? » Refuser tout le temps agace, accepter tout le temps casse la progression de la soirée. Trois solutions existent :</p>
+<ul>
+<li><strong>Le comptoir décide.</strong> Simple, mais l'équipe est interrompue en plein service.</li>
+<li><strong>Le créneau dédié.</strong> Une heure de demandes annoncée à l'avance, par exemple le jeudi. Le reste du temps, la playlist du bar tourne.</li>
+<li><strong>Le jukebox connecté.</strong> Les clients proposent et votent depuis leur téléphone, dans le cadre que vous fixez.</li>
+</ul>
+<p>La troisième option correspond à notre <a href="/jukebox-connecte-bar">jukebox connecté pour bar</a>. Les titres les plus votés remontent dans la file, et vous gardez la main : passer ou supprimer un titre, couper les votes, filtrer des genres ou des artistes, définir des plages horaires par jour. La salle peut suivre le titre en cours et les suivants sur <a href="/ecran-tv-bar">l'écran TV du bar</a>. Le goût de vos clients entre ainsi dans la playlist sans occuper le comptoir.</p>
+<p>La musique peut aussi servir un rendez-vous précis. Si vous prévoyez une manche musicale, voyez comment <a href="/blog/organiser-soiree-quiz-bar">organiser une soirée quiz dans un bar</a>.</p>
+
+<h2 id="droits">Avant de lancer la musique : deux vérifications</h2>
+<h3>1. L'autorisation de diffusion</h3>
+<p>Diffuser de la musique dans un bar, même depuis la radio ou une plateforme de streaming, demande une <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F3094" target="_blank" rel="noopener">autorisation préalable de la SACEM</a>. S'y ajoute la rémunération équitable, due à la SPRÉ et collectée par la SACEM pour les cafés et restaurants traditionnels. Les bars à ambiance musicale relèvent d'un autre régime.</p>
+<h3>2. Les conditions de votre service de musique</h3>
+<p>Être en règle avec la SACEM ne suffit pas. Beaucoup d'abonnements grand public sont limités à un usage privé. Spotify précise par exemple que son service est <a href="https://support.spotify.com/fr/article/spotify-public-commercial-use/" target="_blank" rel="noopener">réservé à une utilisation personnelle et non commerciale</a> et ne peut pas être diffusé publiquement dans un bar. Cette vérification vous revient quel que soit l'outil choisi, y compris avec notre jukebox, qui s'appuie sur le compte Spotify Premium de l'établissement. Vulpov n'est pas affilié à Spotify.</p>
+<p>Cet article donne des repères généraux et ne remplace pas un conseil juridique.</p>
+                </div>
+            </div>
+        </article>
+
+        <section id="faq" class="page-section faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Questions fréquentes</h2>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-accordion">
+                        <button class="faq-question">Quelle musique passer dans un bar ? <span class="faq-icon">↓</span></button>
+                        <div class="faq-answer">
+                            <p>Celle qui correspond à vos clients et au moment du service : des titres calmes à l'ouverture, plus rythmés en fin de journée, des classiques connus au pic de la soirée, puis un retour au calme avant la fermeture.</p>
+                        </div>
+                    </div>
+                    <div class="faq-accordion">
+                        <button class="faq-question">Combien de titres faut-il dans une playlist de bar ? <span class="faq-icon">↓</span></button>
+                        <div class="faq-answer">
+                            <p>Environ 17 titres par heure, avec des morceaux de 3 min 30. Une soirée de 5 heures demande donc 85 titres, et trois soirées sans répétition environ 250.</p>
+                        </div>
+                    </div>
+                    <div class="faq-accordion">
+                        <button class="faq-question">Quel volume pour la musique dans un bar ? <span class="faq-icon">↓</span></button>
+                        <div class="faq-answer">
+                            <p>Deux personnes assises près d'une enceinte doivent pouvoir se parler sans hausser la voix. Vérifiez aussi les seuils sonores publiés par votre agence régionale de santé.</p>
+                        </div>
+                    </div>
+                    <div class="faq-accordion">
+                        <button class="faq-question">Peut-on utiliser Spotify dans un bar ? <span class="faq-icon">↓</span></button>
+                        <div class="faq-answer">
+                            <p>Spotify indique que son service est réservé à une utilisation personnelle et non commerciale, et qu'il ne peut pas être diffusé publiquement dans un bar. L'autorisation de la SACEM ne modifie pas ces conditions : vérifiez-les avant toute diffusion.</p>
+                        </div>
+                    </div>
+                    <div class="faq-accordion">
+                        <button class="faq-question">Comment laisser les clients choisir la musique sans perdre le contrôle ? <span class="faq-icon">↓</span></button>
+                        <div class="faq-answer">
+                            <p>Fixez un cadre : un créneau dédié, ou un jukebox connecté avec votes, filtres et possibilité de passer ou supprimer un titre à tout moment.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sources">
+                    <h2>Sources</h2>
+                    <ul>
+                        <li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F3094" target="_blank" rel="noopener">Entreprendre Service Public : diffuser de la musique dans un commerce (fiche vérifiée le 12 août 2025)</a></li>
+                        <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F22387" target="_blank" rel="noopener">Service Public : réglementation dans un bar ou un restaurant (fiche vérifiée le 18 février 2025)</a></li>
+                        <li><a href="https://support.spotify.com/fr/article/spotify-public-commercial-use/" target="_blank" rel="noopener">Aide Spotify : Spotify pour un usage public et commercial</a></li>
+                        <li><a href="https://doi.org/10.1002/mar.10043" target="_blank" rel="noopener">Caldwell et Hibbert, 2002 : tempo, préférence musicale et comportement des clients d'un restaurant</a></li>
+                        <li><a href="https://doi.org/10.1177/0013916503254749" target="_blank" rel="noopener">North, Shilcock et Hargreaves, 2003 : style musical et dépenses des clients d'un restaurant</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="container">
+                <div class="page-cta">
+                    <h2>Laissez la salle voter, gardez la main</h2>
+                    <p>Découvrez le jukebox Vulpov pendant 15 jours, sans engagement et sans carte bancaire. Un compte Spotify Premium est nécessaire.</p>
+                    <button class="btn btn-lg btn-primary open-modal-btn">Essayer 15 jours gratuitement</button>
+                    <div class="page-links">
+                        <a class="btn btn-secondary" href="/jukebox-connecte-bar">Le jukebox connecté</a>
+                        <a class="btn btn-secondary" href="/ecran-tv-bar">L'écran TV du bar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>À lire ensuite</h2>
+                </div>
+                <div class="content-grid">
+                    <article class="content-card blog-card">
+                        <p class="blog-cat"><a href="/blog/animation-bar">Animation de bar</a></p>
+                        <h3><a href="/blog/organiser-soiree-quiz-bar">Organiser une soirée quiz dans un bar</a></h3>
+                        <p>Un déroulé de 90 minutes prêt à suivre : manches, équipes, questions, lots et erreurs à éviter.</p>
+                        <p class="blog-meta"><time datetime="2026-12-19">19 décembre 2026</time> · 6 min de lecture</p>
+                    </article>
+                    <article class="content-card blog-card">
+                        <p class="blog-cat"><a href="/blog/gestion-etablissement">Gestion d'établissement</a></p>
+                        <h3><a href="/blog/affichage-obligatoire-bar">Affichage obligatoire dans un bar : la liste</a></h3>
+                        <p>Prix, licence, mineurs, tabac, eau, allergènes : quoi afficher, où, et avec quelles sources.</p>
+                        <p class="blog-meta"><time datetime="2026-12-19">19 décembre 2026</time> · 5 min de lecture</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a href="/" class="logo">
+                        <div class="logo-image circular">
+                            <img src="/logo.svg" alt="Vulpov - Solution Jukebox connecté et Menu QR pour bars">
+                        </div>
+                    </a>
+                    <p class="footer-desc">La solution d'animation, jukebox interactif et menu digital QR pour bars et restaurants.</p>
+                    <div class="footer-badge">
+                        <span>✦ 15 jours d'essai 100% gratuit</span>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <p class="footer-title">Navigation</p>
+                    <ul class="footer-nav">
+                        <li><a href="/#how-it-works">Comment ça marche</a></li>
+                        <li><a href="/#features">Fonctionnalités</a></li>
+                        <li><a href="/#pricing">Tarifs (49€ HT/mois)</a></li>
+                        <li><a href="/#faq">Questions fréquentes</a></li>
+                        <li><a href="/blog">Conseils &amp; Ressources</a></li>
+                        <li><a href="/jukebox-connecte-bar">Jukebox connecté pour bar</a></li>
+                        <li><a href="/ecran-tv-bar">Écran TV pour bar</a></li>
+                        <li><a href="/jeux-bar">Jeux pour bar</a></li>
+                        <li><a href="/menu-qr-code-bar">Menu QR code pour bar</a></li>
+                        <li><a href="/tarifs">Tarifs et essai gratuit</a></li>
+                        <li><button class="footer-link-btn open-modal-btn">Essayer 15 jours gratuitement</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <p class="footer-title">Légal & Réglementaire</p>
+                    <ul class="footer-nav">
+                        <li><a href="/mentions-legales">Mentions légales (LCEN)</a></li>
+                        <li><a href="/mentions-legales#rgpd">Confidentialité & RGPD</a></li>
+                        <li><a href="/mentions-legales#cgu">Conditions Générales (CGU / CGV)</a></li>
+                        <li><a href="/mentions-legales#cookies">Cookies & Droits musicaux</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <p class="footer-title">Contact & Support</p>
+                    <ul class="footer-nav">
+                        <li><a href="mailto:contact@vulpov.fr">contact@vulpov.fr</a></li>
+                        <li><a href="https://www.instagram.com/vulpov/" target="_blank" rel="noopener">Instagram</a></li>
+                        <li><span class="footer-text">Support Horeca 7j/7</span></li>
+                        <li><span class="footer-text">Mise en service sous 2h ouvrées</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Mentions obligatoires légales directes (Loi LCEN, RGPD, SACEM / Droits musicaux) -->
+            <div class="footer-legal-notice">
+                <div class="footer-legal-item">
+                    <strong>Éditeur du service :</strong> Vulpov - Plateforme logicielle dédiée aux professionnels Horeca. Contact : <a href="mailto:contact@vulpov.fr">contact@vulpov.fr</a>.
+                </div>
+                <div class="footer-legal-item">
+                    <strong>Hébergement :</strong> Vercel Inc., 440 N Barranca Ave #4133 Covina, CA 91723, États-Unis (<a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a>).
+                </div>
+                <div class="footer-legal-item">
+                    <strong>Protection des données (RGPD) :</strong> Les données collectées via ce site sont réservées à la gestion des demandes de démo et à l'activation des essais gratuits. Conformément au RGPD (Règlement UE 2016/679) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification et d'effacement de vos données sur simple demande à <a href="mailto:contact@vulpov.fr">contact@vulpov.fr</a>. Ce site ne dépose aucun cookie traceur publicitaire nécessitant consentement.
+                </div>
+                <div class="footer-legal-item">
+                    <strong>Propriété intellectuelle & Droits musicaux :</strong> Spotify® est une marque déposée de Spotify AB. Vulpov est un service logiciel tiers indépendant utilisant les interfaces de programmation Spotify et n'est pas affilié, sponsorisé ou approuvé par Spotify AB. Conformément à la législation en vigueur, chaque établissement exploitant (bar, restaurant) demeure seul responsable de la régularité de ses diffusions musicales publiques et des redevances associées (SACEM / SPRÉ).
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Vulpov. Tous droits réservés.</p>
+                <p>Solution digitale conçue pour les bars & restaurants indépendants</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Form Modal -->
+    <div id="contact-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <button type="button" class="close-modal" aria-label="Fermer la fenêtre">&times;</button>
+            <h2 id="contact-modal-title">Réserver ma démo & mes 15 jours d'essai</h2>
+            <p>Découvrez comment Vulpov transforme l'ambiance de votre bar. Nos experts configurent vos 15 jours d'essai gratuit sans engagement sous 24h.</p>
+            <form id="lead-form">
+                <div class="form-group">
+                    <label for="name">Nom / Prénom *</label>
+                    <input type="text" id="name" name="name" required placeholder="Jean Dupont">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="jean@monbar.fr">
+                </div>
+                <div class="form-group">
+                    <label for="establishment">Nom de l'établissement *</label>
+                    <input type="text" id="establishment" name="establishment" required placeholder="Le Café du Commerce">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Téléphone (Optionnel)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="06 12 34 56 78">
+                </div>
+                <div class="form-submit-wrapper">
+                    <button type="submit" class="btn btn-xl btn-primary" id="submit-btn">Envoyer la demande</button>
+                </div>
+                <div id="form-success" class="form-message success" style="display: none;">
+                    Demande envoyée, nous vous recontactons rapidement.
+                </div>
+                <div id="form-error" class="form-message error" style="display: none;">
+                    L'envoi n'a pas fonctionné. Réessayez ou écrivez-nous directement à <a href="mailto:contact@vulpov.fr">contact@vulpov.fr</a>.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Vercel Web Analytics (sans cookie) : à activer dans le tableau de bord Vercel > Analytics -->
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script src="/script.js?v=12"></script>
+</body>
+</html>
